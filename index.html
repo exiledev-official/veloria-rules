@@ -1,0 +1,2837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloria Roleplay - Server Rulebook & WebView Panel</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official rulebook and guidelines for Veloria Roleplay server. Read about server rules, roleplay definitions, robbery guides, zones, and test your knowledge.">
+    <meta name="keywords" content="Veloria RP, Roleplay Rulebook, FiveM Server Rules, GTA V Roleplay, RP Rules, Veloria Roleplay">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables for consistent design system tokens */
+        :root {
+            --bg-void: #0a0b10;
+            --bg-obsidian: #11131a;
+            --bg-glass: rgba(17, 19, 26, 0.7);
+            --bg-glass-hover: rgba(26, 29, 39, 0.85);
+            --border-glass: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(0, 240, 255, 0.15);
+            
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff007f;
+            --neon-amber: #ffbd03;
+            --neon-red: #ff3838;
+            --neon-green: #00ff66;
+            
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            --shadow-cyan: 0 0 15px rgba(0, 240, 255, 0.35);
+            --shadow-pink: 0 0 15px rgba(ff, 0, 127, 0.35);
+            --shadow-amber: 0 0 15px rgba(255, 189, 3, 0.25);
+            
+            --font-display: 'Rajdhani', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-speed: 0.3s;
+        }
+
+        /* Basic Reset & Base Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-cyan) var(--bg-void);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-void);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        /* App Layout Grid */
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            width: 100%;
+            position: relative;
+        }
+
+        /* ================= SIDEBAR STYLES ================= */
+        .sidebar {
+            background-color: var(--bg-obsidian);
+            border-right: 1px solid var(--border-glass);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-logo h1 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--text-primary), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .sidebar-logo span {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--neon-pink);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Search Input */
+        .search-box {
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: var(--shadow-cyan);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-muted);
+            transition: stroke var(--transition-speed);
+        }
+
+        .search-box input:focus + svg {
+            stroke: var(--neon-cyan);
+        }
+
+        /* Navigation List */
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all var(--transition-speed) ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item a svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            fill: none;
+            transition: stroke var(--transition-speed);
+        }
+
+        .nav-item a:hover {
+            color: var(--neon-cyan);
+            background-color: rgba(0, 240, 255, 0.03);
+            border-color: rgba(0, 240, 255, 0.08);
+        }
+
+        .nav-item a:hover svg {
+            stroke: var(--neon-cyan);
+        }
+
+        .nav-item.active a {
+            color: var(--neon-cyan);
+            background-color: rgba(0, 240, 255, 0.06);
+            border-color: var(--neon-cyan);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        .nav-item.active a svg {
+            stroke: var(--neon-cyan);
+        }
+
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .widget-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            letter-spacing: 1px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .widget-title svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--neon-pink);
+        }
+
+        .sidebar-bookmarks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 120px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .bookmark-link {
+            padding: 0.4rem 0.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            border-left: 2px solid var(--neon-pink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+            transition: all 0.2s;
+        }
+
+        .bookmark-link:hover {
+            color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.05);
+        }
+
+        .empty-bookmarks {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-green);
+            animation: pulse 1.8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .server-status span {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ================= MAIN CONTENT STYLES ================= */
+        .main-content {
+            padding: 2.5rem 3rem;
+            overflow-y: auto;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        .main-content > * {
+            flex-shrink: 0;
+        }
+
+        /* Header / Hero Section */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(17, 19, 26, 0.9) 0%, rgba(10, 11, 16, 0.95) 100%), 
+                        radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(255, 0, 127, 0.12) 0%, transparent 50%);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-amber));
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title span {
+            color: var(--neon-cyan);
+            text-shadow: var(--shadow-cyan);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .meta-badge {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-badge span {
+            color: var(--neon-pink);
+        }
+
+        /* Section Containers */
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.03);
+            padding-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--neon-cyan);
+        }
+
+        .section-tag {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        /* Cards and Grid Layouts */
+        .intro-box {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2.2rem;
+            backdrop-filter: blur(10px);
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .intro-text-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .intro-text-content p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .intro-illustration {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(255, 0, 127, 0.05));
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: center;
+        }
+
+        .intro-illustration svg {
+            width: 60px;
+            height: 60px;
+            stroke: var(--neon-cyan);
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.2));
+        }
+
+        .intro-illustration h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .intro-illustration p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Main Rules Grid */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .rule-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+            transition: background var(--transition-speed);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-glass-hover);
+            border-color: rgba(0, 240, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.08);
+        }
+
+        .rule-card:hover::after {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+        }
+
+        .rule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rule-number-badge {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bookmark-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            transition: all 0.2s;
+        }
+
+        .bookmark-btn:hover {
+            color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.05);
+        }
+
+        .bookmark-btn.active {
+            color: var(--neon-pink);
+        }
+
+        .bookmark-btn.active svg {
+            fill: var(--neon-pink);
+            stroke: var(--neon-pink);
+        }
+
+        .severity-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .severity-badge.bannable {
+            background-color: rgba(255, 56, 56, 0.1);
+            border: 1px solid rgba(255, 56, 56, 0.3);
+            color: var(--neon-red);
+            box-shadow: 0 0 10px rgba(255, 56, 56, 0.05);
+        }
+
+        .severity-badge.strict {
+            background-color: rgba(255, 189, 3, 0.15);
+            border: 1px solid rgba(255, 189, 3, 0.3);
+            color: var(--neon-amber);
+        }
+
+        .severity-badge.essential {
+            background-color: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--neon-cyan);
+        }
+
+        .rule-card p {
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .rule-example {
+            margin-top: auto;
+            background-color: rgba(0, 0, 0, 0.15);
+            border-left: 3px solid var(--neon-pink);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Prohibited RP and Zones Grid */
+        .half-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .prohibited-box {
+            background: linear-gradient(135deg, rgba(255, 56, 56, 0.02) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border: 1px solid rgba(255, 56, 56, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .prohibited-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .prohibited-header svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--neon-red);
+        }
+
+        .prohibited-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--neon-red);
+            text-transform: uppercase;
+        }
+
+        .prohibited-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .prohibited-item {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .prohibited-item strong {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .prohibited-item span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .zones-box {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.02) 0%, rgba(0, 0, 0, 0.2) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .zones-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .zones-header svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--neon-cyan);
+        }
+
+        .zones-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        .zones-split {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .zone-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .zone-group label {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .zone-group.safe label { color: var(--neon-green); }
+        .zone-group.restricted label { color: var(--neon-amber); }
+
+        .zone-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .zone-pill {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 6px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Key Terminology Accordion / Definition Panel */
+        .term-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .term-row {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all var(--transition-speed);
+        }
+
+        .term-row.active {
+            border-color: rgba(0, 240, 255, 0.25);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .term-trigger {
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.01);
+            user-select: none;
+            transition: background var(--transition-speed);
+        }
+
+        .term-trigger:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .term-name-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .term-short {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            background-color: rgba(0, 240, 255, 0.05);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .term-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .term-chevron {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-muted);
+            fill: none;
+            transition: transform var(--transition-speed);
+        }
+
+        .term-row.active .term-chevron {
+            transform: rotate(180deg);
+            stroke: var(--neon-cyan);
+        }
+
+        .term-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .term-body {
+            padding: 1.5rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .term-body p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .term-example-box {
+            background-color: rgba(255, 0, 127, 0.03);
+            border-left: 3px solid var(--neon-pink);
+            border-radius: 0 8px 8px 0;
+            padding: 1rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .term-example-box strong {
+            color: var(--neon-pink);
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ================= ROBBERY GUIDE STYLES ================= */
+        .robbery-guide-container {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .robbery-tabs {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 0.35rem;
+            width: fit-content;
+        }
+
+        .robbery-tab-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            padding: 0.6rem 1.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all var(--transition-speed);
+        }
+
+        .robbery-tab-btn.active {
+            background-color: var(--neon-cyan);
+            color: var(--bg-void);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        .robbery-tab-content {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .robbery-tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .robbery-spec-sheet {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .spec-item {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 0.85rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .spec-label {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .spec-label svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--neon-cyan);
+        }
+
+        .spec-value {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+        }
+
+        .robbery-rules-box {
+            background-color: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .robbery-rules-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .robbery-rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .robbery-rules-list li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .robbery-rules-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        /* Robbery Callouts */
+        .robbery-callouts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .callout-card {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .callout-icon {
+            background-color: rgba(255, 189, 3, 0.08);
+            border: 1px solid rgba(255, 189, 3, 0.15);
+            padding: 0.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .callout-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--neon-amber);
+            fill: none;
+        }
+
+        .callout-icon.critical {
+            background-color: rgba(255, 56, 56, 0.08);
+            border-color: rgba(255, 56, 56, 0.15);
+        }
+
+        .callout-icon.critical svg {
+            stroke: var(--neon-red);
+        }
+
+        .callout-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .callout-info h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .callout-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ================= LOCAL RULES & SYSTEM STYLES ================= */
+        .mechanics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .mechanic-card {
+            background-color: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .mechanic-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .mechanic-card h3 svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--neon-cyan);
+        }
+
+        .mechanic-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .mechanic-example {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 0.6rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            color: var(--neon-pink);
+            border-left: 2px solid var(--neon-pink);
+        }
+
+        /* ================= QUIZ COMPONENT STYLES ================= */
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.02) 0%, rgba(255, 0, 127, 0.02) 100%), var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+        }
+
+        .quiz-start-screen, .quiz-results-screen {
+            text-align: center;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .quiz-start-screen svg {
+            width: 70px;
+            height: 70px;
+            stroke: var(--neon-cyan);
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.2));
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .quiz-description {
+            color: var(--text-secondary);
+            max-width: 500px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-btn {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            color: var(--text-primary);
+            border: none;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 0.75rem 2.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-cyan);
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            transform: scale(1.03);
+            filter: brightness(1.1);
+        }
+
+        .quiz-question-screen {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quiz-progress-bar {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transition: width 0.3s ease;
+        }
+
+        .quiz-meta-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .quiz-question-box {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .quiz-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quiz-option-btn {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            color: var(--text-primary);
+            text-align: left;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-option-btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 240, 255, 0.25);
+        }
+
+        .quiz-option-btn.selected {
+            background-color: rgba(0, 240, 255, 0.05);
+            border-color: var(--neon-cyan);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        .quiz-option-btn.correct {
+            background-color: rgba(0, 255, 102, 0.08);
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .quiz-option-btn.incorrect {
+            background-color: rgba(255, 56, 56, 0.08);
+            border-color: var(--neon-red);
+            color: var(--neon-red);
+        }
+
+        .quiz-feedback-box {
+            display: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .quiz-feedback-box.correct {
+            background-color: rgba(0, 255, 102, 0.04);
+            border: 1px solid rgba(0, 255, 102, 0.15);
+            color: #8affc2;
+            display: block;
+        }
+
+        .quiz-feedback-box.incorrect {
+            background-color: rgba(255, 56, 56, 0.04);
+            border: 1px solid rgba(255, 56, 56, 0.15);
+            color: #ff9e9e;
+            display: block;
+        }
+
+        .quiz-results-screen svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .score-circle.success {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+        }
+
+        .score-circle.fail {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 20px rgba(255, 56, 56, 0.2);
+        }
+
+        .score-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer-tag {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        /* Search Highlights */
+        .highlight {
+            background-color: rgba(255, 235, 59, 0.25);
+            color: #fff;
+            padding: 0 2px;
+            border-radius: 2px;
+            border-bottom: 1px solid #ffd54f;
+        }
+
+        /* Mobile Hamburger & Sidebar Overrides */
+        .mobile-header {
+            display: none;
+            background-color: var(--bg-obsidian);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 0.75rem 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 110;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .menu-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+        }
+
+        /* Responsive Layout Breakpoints */
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-header {
+                display: flex;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 57px; /* Below mobile header */
+                height: calc(100vh - 57px);
+                width: 300px;
+                transition: left 0.3s ease;
+                box-shadow: 10px 0 20px rgba(0,0,0,0.5);
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                height: auto;
+                padding: 1.5rem;
+            }
+
+            .half-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .robbery-tab-content.active {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .intro-box {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .prohibited-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text-primary); letter-spacing: 1px;">VELORIA</span>
+            <span style="font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--neon-pink); letter-spacing: 2px;">RP</span>
+        </div>
+        <button class="menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Column -->
+        <aside class="sidebar" id="sidebar-panel">
+            <div class="sidebar-logo">
+                <h1>Veloria</h1>
+                <span>Roleplay</span>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" id="rule-search" placeholder="Search rules, keywords...">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+
+            <!-- Table of Contents -->
+            <nav class="nav-container">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-sec="section-welcome">
+                        <a href="#section-welcome">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                            Welcome
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-main-rules">
+                        <a href="#section-main-rules">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Main Server Rules
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-prohibited-zones">
+                        <a href="#section-prohibited-zones">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                            Prohibited & Zones
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-terminology">
+                        <a href="#section-terminology">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            RP Terminology
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-robberies">
+                        <a href="#section-robberies">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            Robbery Guide
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-mechanics">
+                        <a href="#section-mechanics">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Server Systems
+                        </a>
+                    </li>
+                    <li class="nav-item" data-sec="section-quiz">
+                        <a href="#section-quiz">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            Rule Test Quiz
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Bookmarks Sidebar Widget -->
+            <div class="sidebar-widget">
+                <div class="widget-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Bookmarks
+                </div>
+                <div class="sidebar-bookmarks-list" id="bookmarks-container">
+                    <div class="empty-bookmarks">No bookmarks yet. Star rules to save them here!</div>
+                </div>
+            </div>
+
+            <!-- Server Status Widget -->
+            <div class="sidebar-widget" style="margin-top: 0;">
+                <div class="server-status">
+                    <div class="status-dot"></div>
+                    <span>Server Status: Online</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+                    <span>Client: WebView 2.0</span>
+                    <span>v1.2.6</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Hero Header -->
+            <section class="hero-banner" id="section-welcome">
+                <div class="hero-text">
+                    <div class="meta-badge">
+                        <span>EST. 2026</span> • VELORIA ROLEPLAY OFFICIAL PANEL
+                    </div>
+                    <h2 class="hero-title">Official <span>Rulebook</span></h2>
+                    <p class="hero-subtitle">Welcome to Veloria RP. This document outlines the core principles and regulations designed to deliver an immersive, respectful, and high-quality roleplay environment for all players.</p>
+                    <div class="hero-meta">
+                        <div class="meta-badge">Prepared by: <span>Management Team</span></div>
+                        <div class="meta-badge">Status: <span>Active & Enforced</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        What is Roleplay?
+                    </h3>
+                    <span class="section-tag">Introduction</span>
+                </div>
+                <div class="intro-box">
+                    <div class="intro-text-content">
+                        <h3>Creating Stories, Respecting Boundaries</h3>
+                        <p>Roleplay (RP) is <strong>not</strong> Grand Theft Auto V or GTA Online. In Veloria Roleplay, your objective is to embody an original character with a realistic name, a distinct backstory, and realistic motivations. You express your character's goals through organic interactions, verbal communication, and creative planning within the server. Following the rules keeps the server fun, immersive, and fair for everyone.</p>
+                    </div>
+                    <div class="intro-illustration">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        <h4>Value In-Character (IC) Action</h4>
+                        <p>Keep your Out-of-Character (OOC) feelings completely separate and construct stories realistically.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Server Rules Section -->
+            <section class="content-section" id="section-main-rules">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        Main Server Rules
+                    </h3>
+                    <span class="section-tag">Essential Rules</span>
+                </div>
+
+                <div class="rules-grid" id="rules-cards-container">
+                    <!-- Cards will be populated dynamically or static for reliability, let's build them statically to ensure instant search indexing -->
+                    
+                    <div class="rule-card" data-rule="1" data-tags="respect racial slurs hate comment harassment rape sexual ooc">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">1</span>
+                            <div class="card-actions">
+                                <span class="severity-badge essential">Essential</span>
+                                <button class="bookmark-btn" data-rule-id="1" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Respect others at all times.</strong> Racial slurs, hate comments, rape references, and sexual harassment are strictly prohibited and will result in immediate bans.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="2" data-tags="griefing stalk malicious intent harassment">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">2</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="2" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Do not grief others.</strong> Griefing is the act of intentionally angering, irritating, or targeting another player with malicious intent to ruin their RP experience.</p>
+                        <div class="rule-example">
+                            Example: Consistently stalking a player to force roleplay scenarios.
+                        </div>
+                    </div>
+
+                    <div class="rule-card" data-rule="3" data-tags="glitches game exploit report discord cheats advantage">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">3</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="3" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Do not use glitches or exploits to your advantage.</strong> If you discover a bug or game exploit, you are required to report it to the Staff Team on Discord immediately.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="4" data-tags="toxic stream youtube chat discord dm maturity personal">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">4</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="4" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Never take things personally.</strong> Roleplay is about stories. Be mature enough to separate IC drama from OOC life. Toxicity on streams, YouTube chats, Discord, or direct messages will not be tolerated.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="5" data-tags="racist slavery homophobic hate speech bans">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">5</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="5" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p>You are strictly prohibited from engaging in roleplay scenarios that involve or promote <strong>racist, slavery, or homophobic acts.</strong></p>
+                    </div>
+
+                    <div class="rule-card" data-rule="6" data-tags="steam names character name warning ban realistic name">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">6</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="6" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Maintain realistic Steam and character names.</strong> Offensive Steam names, troll names, or unrealistic character names will result in a warning or a direct ban.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="7" data-tags="encouraging forcing breaking rules ban community">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">7</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="7" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Do not encourage rules violations.</strong> Inciting or forcing other community members to break server rules is strictly prohibited and carries a severe ban penalty.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="8" data-tags="ban bypass other accounts alternate alt tricks staff">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">8</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="8" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Ban evasion is forbidden.</strong> After receiving a ban, you are not allowed to play on alternative accounts to circumvent the ban or trick staff into thinking you are someone else.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="9" data-tags="maturity heated situation anger argument ooc">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">9</span>
+                            <div class="card-actions">
+                                <span class="severity-badge essential">Essential</span>
+                                <button class="bookmark-btn" data-rule-id="9" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Handle heated situations with maturity.</strong> Emotional control is a requirement. Players must be mature enough to remain calm during highly charged or intense RP situations.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="10" data-tags="male female character creation gender rules permissions staff">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">10</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="10" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Respect character genders.</strong> You can freely create male or female characters, but certain rules apply, and you must obtain specific management/staff permissions for certain custom models.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="11" data-tags="ooc harassment bleeding personal feelings ic actions">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">11</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="11" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>No OOC retaliation for IC actions.</strong> Players must not target, harass, or take hostile actions against another player Out-of-Character (OOC) due to In-Character (IC) events. All conflicts remain in-game.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="12" data-tags="religion culture country toxic ooc bans">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">12</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="12" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p>Under no circumstances are you allowed to comment on, insult, or mock another player's <strong>religion, culture, or country.</strong> This is zero-tolerance.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="13" data-tags="socials girls pictures comments harassment double meaning taunts">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">13</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="13" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Respect female community members.</strong> Do not post mean/inappropriate pictures or comments about girls on server socials. Avoid double-meaning comments, taunts, or harassment.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="14" data-tags="safe zone criminal activity hotwire illegal dealings safezone">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">14</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="14" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>No criminal activities in Safe Zones.</strong> Hotwiring, illegal transactions, and other crimes are strictly forbidden in Safe Zones unless a prior organic situation naturally extends into it.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="15" data-tags="toxicity 311 911 curse pd ems government looc ooc">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">15</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="15" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>No toxicity.</strong> Cursing government employees or whitelisted jobs using 311/911 is prohibited. If you cannot tolerate abuse in-character, state in OOC: <em>"Don't abuse me in OOC"</em> rather than starting toxic drama.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="16" data-tags="smuggling pd ems whitelisted jobs corrupt public inventory wipe">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">16</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Character Wipe</span>
+                                <button class="bookmark-btn" data-rule-id="16" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>No job smuggling.</strong> Smuggling supplies, items, or weaponry from whitelisted jobs (PD, EMS) and selling/giving them to the public is a bannable offense and will trigger a <strong>character inventory wipe.</strong></p>
+                    </div>
+
+                    <div class="rule-card" data-rule="17" data-tags="third party mods graphic packs night day cycle advantage ban">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">17</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="17" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Unfair graphics mods are prohibited.</strong> Using third-party graphic mods or settings overrides that turn night into day or remove darkness is an illegal advantage and will lead to an immediate ban.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="18" data-tags="hackers doublers items support report ban">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">18</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="18" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Do not accept hacker assets.</strong> Receiving items or cash from script exploiters/hackers/asset doublers is forbidden. You must report such transactions immediately to Support to avoid a permanent ban.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="19" data-tags="pov point of view recording gang police robbery proof ticket">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">19</span>
+                            <div class="card-actions">
+                                <span class="severity-badge essential">Essential</span>
+                                <button class="bookmark-btn" data-rule-id="19" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>POV Recording is mandatory.</strong> You must record a POV video when initiating high-stakes situations (robberies, gang clashes, arrests). This is required as proof for ticket resolution.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="20" data-tags="ems hostage duty support medic safe zone">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">20</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="20" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Never take EMS as hostage.</strong> Under no circumstances may an on-duty EMS worker be taken hostage or physically threatened. This is a severe bannable offense.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="21" data-tags="playtime 48 hours criminal activity robbery gangs">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">21</span>
+                            <div class="card-actions">
+                                <span class="severity-badge strict">Strict</span>
+                                <button class="bookmark-btn" data-rule-id="21" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Playtime Criminal Requirement.</strong> You must have a verified minimum of <strong>48 hours of server playtime</strong> before initiating or participating in any criminal activities.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="22" data-tags="advertise other communities products services personal gain spam">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">22</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="22" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>No advertising.</strong> You may not advertise external GTA servers, products, real-world services, or accounts for personal gain within Veloria RP's server or communications.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="23" data-tags="unrealistic graphic mods advantage crosshairs dark darkness cycle">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">23</span>
+                            <div class="card-actions">
+                                <span class="severity-badge bannable">Bannable</span>
+                                <button class="bookmark-btn" data-rule-id="23" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Unfair visuals are banned.</strong> Unrealistic graphic packs (e.g. removing sky box, rendering zero-darkness at night, disabling weather) that grant combat advantages will result in access revocation.</p>
+                    </div>
+
+                    <div class="rule-card" data-rule="24" data-tags="stay in character character breaking admin report ticket in game">
+                        <div class="rule-header">
+                            <span class="rule-number-badge">24</span>
+                            <div class="card-actions">
+                                <span class="severity-badge essential">Essential</span>
+                                <button class="bookmark-btn" data-rule-id="24" title="Bookmark rule">
+                                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p><strong>Stay in character at all times.</strong> If someone breaks a rule, finish the RP scenario, then file a ticket on Discord. Do not break character in-game to complain or threaten reports.</p>
+                        <div class="rule-example">
+                            Avoid: "Get that person's ID", "I am going to speak with an admin", or "That is powergaming" in voice chat.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prohibited RP & Server Zones -->
+            <section class="content-section" id="section-prohibited-zones">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+                        Prohibited & Zones
+                    </h3>
+                    <span class="section-tag">Restrictions</span>
+                </div>
+
+                <div class="half-grid">
+                    <!-- Prohibited RP Rules -->
+                    <div class="prohibited-box">
+                        <div class="prohibited-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                            <h3>Strictly Prohibited RP</h3>
+                        </div>
+                        <div class="prohibited-list">
+                            <div class="prohibited-item">
+                                <strong>Rape Roleplay</strong>
+                                <span>Forbidden. Zero tolerance, instant permanent ban.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Suicide Roleplay</strong>
+                                <span>Forbidden. Instant permanent ban.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Pregnancy RP</strong>
+                                <span>Forbidden unless explicit Admin/Staff approval is granted.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Erotic RP (ERP)</strong>
+                                <span>Forbidden in public. Allowed in private interiors only with consent.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Torture RP</strong>
+                                <span>Allowed only if ALL participating parties explicitly consent to it.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Revenge RP</strong>
+                                <span>Forbidden. Seeking in-game revenge based on OOC salt is banned.</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <strong>Animal/Ped RP</strong>
+                                <span>Forbidden unless you hold explicit permission from Server Staff.</span>
+                            </div>
+                            <div class="prohibited-item" style="border-color: rgba(255, 56, 56, 0.4); background: rgba(255, 56, 56, 0.05);">
+                                <strong style="color: var(--neon-red);">NSFW content</strong>
+                                <span>Direct permanent ban for posting any NSFW media or links.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Server Zones -->
+                    <div class="zones-box">
+                        <div class="zones-header">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            <h3>City Zones Map</h3>
+                        </div>
+                        <div class="zones-split">
+                            <div class="zone-group safe">
+                                <label>
+                                    <span class="status-dot" style="background-color: var(--neon-green); box-shadow: 0 0 6px var(--neon-green);"></span>
+                                    Safe Zones
+                                </label>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Criminal activities, drug deals, safezone camping, and aggressive behaviors are completely forbidden.</p>
+                                <div class="zone-badges">
+                                    <div class="zone-pill">Apartments Lobby & Exterior</div>
+                                    <div class="zone-pill">Pillbox Medical Center (EMS)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="zone-group restricted" style="margin-top: 0.5rem;">
+                                <label>
+                                    <span class="status-dot" style="background-color: var(--neon-amber); box-shadow: 0 0 6px var(--neon-amber);"></span>
+                                    Restricted Zones
+                                </label>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Highly patrolled areas. Trespassing or unlawful actions in these locations will immediately invoke severe law enforcement or system penalties.</p>
+                                <div class="zone-badges">
+                                    <div class="zone-pill">MRPD (Mission Row Police Dept)</div>
+                                    <div class="zone-pill">Bolingbroke Prison</div>
+                                    <div class="zone-pill">Los Santos City Hall</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RP Terminology Section -->
+            <section class="content-section" id="section-terminology">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        RP Terminology
+                    </h3>
+                    <span class="section-tag">Concepts</span>
+                </div>
+
+                <div class="term-container">
+                    
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">RDM</span>
+                                <span class="term-title">Random Deathmatch</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>Killing or attacking another player without a valid, organic in-character reason. You must always initiate roleplay, convey your intentions, and establish a logical storyline build-up before resorting to violence. Attacking players while they are AFK (Away From Keyboard) is strictly classified as RDM.</p>
+                                <div class="term-example-box">
+                                    <strong>Definition Rule</strong>
+                                    Always communicate verbally or via actions to provide the target with counter-roleplay options before executing a hostile act.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">VDM</span>
+                                <span class="term-title">Vehicle Deathmatch</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>Using any motor vehicle (car, truck, motorcycle) as a weapon to deliberately hit, run over, or kill another player. Vehicles must be treated realistically. Breaking this rule will result in an immediate temporary or permanent server ban.</p>
+                                <div class="term-example-box">
+                                    <strong>No Excuses Rule</strong>
+                                    Accidental collisions can happen, but weaponizing a car in a combat scenario is strictly banned with zero appeals.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">NLR</span>
+                                <span class="term-title">New Life Rule</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>If your character is downed and you choose to respawn at the hospital, your character completely forgets all events, conversations, and details leading up to being incapacitated in that scenario. You may not return to the scene of your death or seek revenge.</p>
+                                <div class="term-example-box">
+                                    <strong>Important restrictions</strong>
+                                    - You may NOT respawn if EMS or police have already advised they are en route to your location.<br>
+                                    - You may NOT respawn if you are currently in an active situation (e.g. ongoing gang war, robbery).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">META</span>
+                                <span class="term-title">Meta Gaming</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>Using out-of-character (OOC) information that your character did not legally acquire within the game to influence your character's choices or actions.</p>
+                                <div class="term-example-box">
+                                    <strong>Bannable Examples</strong>
+                                    - Having outside Discord calls/group chats to coordinate gang or business operations in real-time.<br>
+                                    - Stream sniping: Using a Twitch/YouTube livestream to locate players, find stash locations, or intercept operations.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">POWER</span>
+                                <span class="term-title">Power Gaming</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>Abusing game physics, server mechanics, or roleplaying unrealistic actions that give your character an unfair advantage. It represents acting with superpowers or ignoring normal physical constraints.</p>
+                                <div class="term-example-box">
+                                    <strong>Violations Examples</strong>
+                                    - Modding your game client to show crosshairs or reduce recoil.<br>
+                                    - Using your phone or radio to call backup while actively cuffed or downed.<br>
+                                    - Bunny-hopping or spam-jumping constantly to move faster during chase situations.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">LOGGING</span>
+                                <span class="term-title">Combat Logging & Storing</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p><strong>Combat Logging:</strong> Disconnecting, quitting, or crashing the game during an active combat encounter, heist, or police pursuit to avoid arrest or asset loss. Results in an immediate 1-day ban and a full character inventory wipe.</p>
+                                <p><strong>Combat Storing:</strong> Storing vehicles, weapons, or illegal narcotics inside garages or inventory bins immediately after a chase or gunfight to prevent the police or rival gangs from seizing them.</p>
+                                <div class="term-example-box">
+                                    <strong>Strict Rule</strong>
+                                    You must be completely clear of any active emergency services interaction or chase for at least 15 minutes before storing illegal assets or disconnecting.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="term-row">
+                        <div class="term-trigger" onclick="toggleTerm(this)">
+                            <div class="term-name-group">
+                                <span class="term-short">ABUSE</span>
+                                <span class="term-title">Fast Progression / Progression Abuse</span>
+                            </div>
+                            <svg class="term-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="term-content">
+                            <div class="term-body">
+                                <p>Skipping natural progression pathways through bugs, loopholes, system manipulations, or asset dumping. Players must progress naturally and treat the server's economy seriously.</p>
+                                <div class="term-example-box">
+                                    <strong>Consequences</strong>
+                                    Abusing progression systems will lead to removal of allowlisted roles, a complete character profile/bank inventory wipe, and temporary/permanent bans.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Robbery Guide Section -->
+            <section class="content-section" id="section-robberies">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        Robbery & Heist Guide
+                    </h3>
+                    <span class="section-tag">Robberies</span>
+                </div>
+
+                <!-- Robbery Guide Switcher -->
+                <div class="robbery-guide-container">
+                    <div class="robbery-tabs">
+                        <button class="robbery-tab-btn active" onclick="switchRobberyTab('house-robbery')">House Robbery</button>
+                        <button class="robbery-tab-btn" onclick="switchRobberyTab('atm-robbery')">ATM Robbery</button>
+                    </div>
+
+                    <!-- House Robbery Content -->
+                    <div class="robbery-tab-content active" id="house-robbery">
+                        <div class="robbery-spec-sheet">
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Participants Limit
+                                </span>
+                                <span class="spec-value">Max 2 Players</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                                    Hostage Limit
+                                </span>
+                                <span class="spec-value">Max 1 Hostage (Optional)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    Vehicle Limit
+                                </span>
+                                <span class="spec-value">Max 2 Vehicles</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    Restart Buffer
+                                </span>
+                                <span class="spec-value">40 Mins Buffer</span>
+                            </div>
+                        </div>
+
+                        <div class="robbery-rules-box">
+                            <h4 class="robbery-rules-title">House Robbery Guidelines</h4>
+                            <ul class="robbery-rules-title robbery-rules-list">
+                                <li>You are permitted a maximum of 2 demands from responding police officers (e.g., Free Passage, No Spikes). Note: Only applicable if you have a hostage!</li>
+                                <li>Friendly or fake hostages are strictly prohibited. Hostages must be real, non-consenting players.</li>
+                                <li>You are allowed to trigger house robberies when PD is inactive, but be aware that police can still respond if they log on-duty.</li>
+                                <li><strong>Code Red is strictly prohibited.</strong> Hostility should remain low, and you should attempt to negotiate.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ATM Robbery Content -->
+                    <div class="robbery-tab-content" id="atm-robbery">
+                        <div class="robbery-spec-sheet">
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                    Participants Limit
+                                </span>
+                                <span class="spec-value">Min 2 / Max 4 Players</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                                    Hostage Limit
+                                </span>
+                                <span class="spec-value">Max 1 Hostage (Optional)</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    Vehicle Limit
+                                </span>
+                                <span class="spec-value">Max 3 Vehicles</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    PD Requirement
+                                </span>
+                                <span class="spec-value">Must be Active</span>
+                            </div>
+                        </div>
+
+                        <div class="robbery-rules-box">
+                            <h4 class="robbery-rules-title">ATM Robbery Guidelines</h4>
+                            <ul class="robbery-rules-title robbery-rules-list">
+                                <li>If you hold a hostage, your demands will be accepted by PD (max 2 demands). If you have no hostage, PD will not grant any demands and will breach immediately.</li>
+                                <li>Friendly or fake hostages are strictly prohibited and will result in admin punishment.</li>
+                                <li><strong>You cannot trigger ATM robberies when PD is inactive.</strong> Active police presence is mandatory.</li>
+                                <li>A police chase is mandatory, regardless of whether you have a hostage or not.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Robbery Callouts -->
+                <div class="robbery-callouts-grid">
+                    
+                    <div class="callout-card">
+                        <div class="callout-icon critical">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div class="callout-info">
+                            <h4>Police as Hostage</h4>
+                            <p>You may only capture an on-duty police officer as a hostage when there are <strong>more than 6 on-duty police officers</strong> in the city. You cannot gunpoint them directly without intense, organic story development. Press HOME button in-game to check status.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout-card">
+                        <div class="callout-icon critical">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        </div>
+                        <div class="callout-info">
+                            <h4>Terrorist Attacks</h4>
+                            <p>Attacks on the Police Department (PD) are only permitted if you have a massive, pre-approved in-character motive. They are never allowed "for fun." <strong>A maximum of 8 criminals</strong> can participate concurrently.</p>
+                        </div>
+                    </div>
+
+                    <div class="callout-card">
+                        <div class="callout-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 2 18 2 18 6 6 6"></polygon><rect x="3" y="6" width="18" height="16" rx="2"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+                        </div>
+                        <div class="callout-info">
+                            <h4>PD Looting Limitations</h4>
+                            <p>You cannot loot non-public police weapons, vests, or items. You may only loot ammunition, food/bandages, and weapons that are already accessible to civilians or gang members inside the city.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Local Rules & Systems Section -->
+            <section class="content-section" id="section-mechanics">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Local Systems & Mechanics
+                    </h3>
+                    <span class="section-tag">Systems</span>
+                </div>
+
+                <div class="mechanics-grid">
+                    
+                    <div class="mechanic-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a5 5 0 0 0-5 5v3.18a4.9 4.9 0 0 0 3.2 4.59L12 17l1.8-3.23A4.9 4.9 0 0 0 17 9.18V6a5 5 0 0 0-5-5z"></path><path d="M12 17v6"></path><path d="M9 20h6"></path></svg>
+                            Scam RP Limits
+                        </h3>
+                        <p>Scam roleplay is legally allowed inside the server, but it is strictly capped at a maximum of <strong>$50,000</strong>. Any scam exceeding $50k in cash, assets, or property is a bannable offense. You must initiate a proper, realistic scam scenario with valid build-up.</p>
+                    </div>
+
+                    <div class="mechanic-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            /ME Command
+                        </h3>
+                        <p>The <code>/me</code> text command is strictly reserved for describing physical character actions that cannot be fully animated by the GTA engine. You are strictly forbidden from writing OOC words or toxicity inside the command.</p>
+                        <div class="mechanic-example">
+                            Correct: /me checks the pulse of the downed citizen
+                        </div>
+                    </div>
+
+                    <div class="mechanic-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Third Party Roleplay
+                        </h3>
+                        <p>No external players are allowed to interfere in an active, ongoing situation. If you were not present at the direct initiation of an event, you cannot enter it. Giving radio calls, dropping items, or shooting from afar is classified as illegal Third-Party involvement.</p>
+                    </div>
+
+                    <div class="mechanic-card">
+                        <h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            Restart Buffers
+                        </h3>
+                        <p>To prevent progression abuses and database corruption, players are strictly prohibited from initiating any criminal activities, robberies, or gang operations <strong>within 40 minutes before or after a scheduled server restart.</strong></p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Interactive Quiz Section -->
+            <section class="content-section" id="section-quiz">
+                <div class="section-header">
+                    <h3 class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        Rule Test & Certification
+                    </h3>
+                    <span class="section-tag">Assessment</span>
+                </div>
+
+                <div class="quiz-container">
+                    
+                    <!-- Start Quiz Screen -->
+                    <div class="quiz-start-screen" id="quiz-start">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <h4 class="quiz-title">Veloria RP Rules Test</h4>
+                        <p class="quiz-description">Are you ready to join the city? Take our interactive 5-question situational assessment to verify you have fully understood the Veloria server rules. You need a 100% score to pass!</p>
+                        <button class="quiz-btn" onclick="startQuiz()">Start Rules Test</button>
+                    </div>
+
+                    <!-- Active Question Screen -->
+                    <div class="quiz-question-screen" id="quiz-questions">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" id="quiz-progress"></div>
+                        </div>
+                        <div class="quiz-meta-info">
+                            <span id="question-number">Question 1 of 5</span>
+                            <span id="quiz-timer">Question Mode</span>
+                        </div>
+                        <div class="quiz-question-box" id="question-text">
+                            A player downs you on the Great Ocean Highway. You respawn at the hospital. What are you legally allowed to remember?
+                        </div>
+                        <div class="quiz-options-list" id="options-container">
+                            <!-- Buttons will be populated dynamically -->
+                        </div>
+                        <div class="quiz-feedback-box" id="quiz-feedback">
+                            Feedback message
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                            <button class="quiz-btn" id="quiz-next-btn" style="padding: 0.5rem 1.5rem; font-size: 1rem; display: none;" onclick="nextQuestion()">Next Question</button>
+                        </div>
+                    </div>
+
+                    <!-- Results Screen -->
+                    <div class="quiz-results-screen" id="quiz-results" style="display: none;">
+                        <h4 class="quiz-title" id="results-title">Assessment Complete!</h4>
+                        <div class="score-circle" id="results-circle">
+                            <span class="score-num" id="results-score">5/5</span>
+                            <span class="score-label">Correct</span>
+                        </div>
+                        <p class="quiz-description" id="results-desc">Excellent work! You scored 100% and have demonstrated full compliance with the Veloria Roleplay rules. You are fully certified to join the server.</p>
+                        <button class="quiz-btn" onclick="resetQuiz()">Try Again</button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer-tag">
+                <div>© 2026 Veloria Roleplay. All Rights Reserved.</div>
+                <div class="footer-links">
+                    <a href="#section-welcome">Back to top</a>
+                    <a href="https://discord.gg" target="_blank" rel="noopener">Discord Support</a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        /* ================= NAVIGATION & MOBILE MENU ================= */
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const sidebarPanel = document.getElementById('sidebar-panel');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        mobileToggle.addEventListener('click', () => {
+            sidebarPanel.classList.toggle('open');
+        });
+
+        // Close sidebar on link click (mobile)
+        document.querySelectorAll('.nav-item a').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebarPanel.classList.remove('open');
+            });
+        });
+
+        // Scrollspy navigation
+        const sections = document.querySelectorAll('.content-section, .hero-banner');
+        const mainContent = document.querySelector('.main-content');
+
+        mainContent.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (mainContent.scrollTop >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-sec') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        /* ================= SEARCH FILTER LOGIC ================= */
+        const searchInput = document.getElementById('rule-search');
+        const ruleCards = document.querySelectorAll('.rule-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            
+            ruleCards.forEach(card => {
+                const text = card.querySelector('p').innerText.toLowerCase();
+                const tags = card.getAttribute('data-tags').toLowerCase();
+                const exampleEl = card.querySelector('.rule-example');
+                const exampleText = exampleEl ? exampleEl.innerText.toLowerCase() : '';
+                const ruleNum = card.getAttribute('data-rule');
+
+                const isMatch = text.includes(query) || tags.includes(query) || exampleText.includes(query) || ruleNum === query;
+
+                if (isMatch) {
+                    card.style.display = 'flex';
+                    // Highlight logic
+                    if (query.length > 2) {
+                        highlightText(card.querySelector('p'), query);
+                        if (exampleEl) highlightText(exampleEl, query);
+                    } else {
+                        removeHighlights(card.querySelector('p'));
+                        if (exampleEl) removeHighlights(exampleEl);
+                    }
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        function highlightText(element, query) {
+            const innerHTML = element.innerHTML;
+            // Clean old highlights first
+            removeHighlights(element);
+            
+            const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+            element.innerHTML = element.innerHTML.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function removeHighlights(element) {
+            element.innerHTML = element.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/g, '$1');
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        /* ================= BOOKMARKS LOGIC ================= */
+        const bookmarkBtns = document.querySelectorAll('.bookmark-btn');
+        const bookmarksContainer = document.getElementById('bookmarks-container');
+        let bookmarkedRules = JSON.parse(localStorage.getItem('veloria_bookmarks')) || [];
+
+        function initBookmarks() {
+            // Apply active class to starred cards
+            bookmarkBtns.forEach(btn => {
+                const ruleId = parseInt(btn.getAttribute('data-rule-id'));
+                if (bookmarkedRules.includes(ruleId)) {
+                    btn.classList.add('active');
+                }
+            });
+            renderBookmarksList();
+        }
+
+        bookmarkBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ruleId = parseInt(btn.getAttribute('data-rule-id'));
+                
+                if (bookmarkedRules.includes(ruleId)) {
+                    bookmarkedRules = bookmarkedRules.filter(id => id !== ruleId);
+                    btn.classList.remove('active');
+                } else {
+                    bookmarkedRules.push(ruleId);
+                    btn.classList.add('active');
+                }
+                
+                localStorage.setItem('veloria_bookmarks', JSON.stringify(bookmarkedRules));
+                renderBookmarksList();
+            });
+        });
+
+        function renderBookmarksList() {
+            bookmarksContainer.innerHTML = '';
+            
+            if (bookmarkedRules.length === 0) {
+                bookmarksContainer.innerHTML = '<div class="empty-bookmarks">No bookmarks yet. Star rules to save them here!</div>';
+                return;
+            }
+
+            bookmarkedRules.sort((a, b) => a - b).forEach(ruleId => {
+                const card = document.querySelector(`.rule-card[data-rule="${ruleId}"]`);
+                if (card) {
+                    const desc = card.querySelector('p').innerText;
+                    const truncated = desc.length > 35 ? desc.substring(0, 35) + '...' : desc;
+                    
+                    const a = document.createElement('a');
+                    a.href = `#section-main-rules`;
+                    a.className = 'bookmark-link';
+                    a.innerHTML = `<strong>Rule ${ruleId}:</strong> ${truncated}`;
+                    a.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.style.borderColor = 'var(--neon-pink)';
+                        card.style.boxShadow = 'var(--shadow-pink)';
+                        setTimeout(() => {
+                            card.style.borderColor = '';
+                            card.style.boxShadow = '';
+                        }, 2000);
+                    });
+                    bookmarksContainer.appendChild(a);
+                }
+            });
+        }
+
+        initBookmarks();
+
+        /* ================= ACCORDION & TABS LOGIC ================= */
+        function toggleTerm(trigger) {
+            const row = trigger.parentElement;
+            const content = row.querySelector('.term-content');
+            
+            // Close other rows
+            document.querySelectorAll('.term-row').forEach(other => {
+                if (other !== row && other.classList.contains('active')) {
+                    other.classList.remove('active');
+                    other.querySelector('.term-content').style.maxHeight = '0';
+                }
+            });
+
+            row.classList.toggle('active');
+            
+            if (row.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0';
+            }
+        }
+
+        function switchRobberyTab(tabId) {
+            // Remove active class from buttons
+            document.querySelectorAll('.robbery-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active to current
+            const activeBtn = Array.from(document.querySelectorAll('.robbery-tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Hide/Show content
+            document.querySelectorAll('.robbery-tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        /* ================= INTERACTIVE QUIZ DATA & LOGIC ================= */
+        const quizData = [
+            {
+                question: "You are downed during a gang fight and choose to respawn at Pillbox Hospital. What is your character allowed to remember about the situation?",
+                options: [
+                    "Everything. You immediately radio your gang to tell them who shot you.",
+                    "Nothing. NLR states you completely forget all events and details leading to being downed.",
+                    "You remember the faces of the shooters, but forget the location of the fight.",
+                    "You remember that you were shot, but forget who did it."
+                ],
+                answer: 1,
+                feedback: "Correct! The New Life Rule (NLR) states that once you respawn, your character completely forgets all events, conversations, and details that led up to you being incapacitated in that scenario."
+            },
+            {
+                question: "A citizen is holding a weapon to your head and telling you to put your hands up. Which action represents proper 'Fear RP'?",
+                options: [
+                    "You pull out your weapon quickly and shoot them, since you have fast reflexes.",
+                    "You jump off the nearest building to escape.",
+                    "You put your hands up immediately, value your life, and roleplay fear towards a lethal threat.",
+                    "You tell them in voice chat that they cannot rob you because they are in a safe zone."
+                ],
+                answer: 2,
+                feedback: "Correct! Fearing for your life is a core rule. In civilian circumstances, facing an active, pointed weapon requires you to act with fear and obey instructions."
+            },
+            {
+                question: "You want to rob an ATM. Which of the following setup criteria is legally required?",
+                options: [
+                    "At least 6 police officers must be on-duty, and you must have 8 criminals.",
+                    "A minimum of 2 and maximum of 4 criminals, active PD on the server, and a mandatory police chase.",
+                    "A single person can trigger it while PD is completely inactive.",
+                    "You must use a friendly hostage to negotiate with responding officers."
+                ],
+                answer: 1,
+                feedback: "Correct! ATM Robberies require a minimum of 2 and maximum of 4 players, active PD presence, and a mandatory police chase. Friendly hostages are banned."
+            },
+            {
+                question: "You are being chased by the police and have $100k of illegal drugs in your car. What are you legally allowed to do?",
+                options: [
+                    "Store the car in a garage immediately once the cops lose sight of you, then disconnect.",
+                    "Log out of the game immediately to protect your inventory.",
+                    "Continue the chase, or safely evade. You must be completely clear of PD interaction before storing vehicles/illegal items.",
+                    "Use a graphic pack to turn night into day so you can drive better."
+                ],
+                answer: 2,
+                feedback: "Correct! Combat Storing and Combat Logging are strictly prohibited. You cannot store illegal assets or disconnect during or immediately after active PD chases."
+            },
+            {
+                question: "Which of the following is considered an illegal use of the in-game '/me' command?",
+                options: [
+                    "Writing '/me takes a sip of water.'",
+                    "Writing '/me checks the individual's wrist for a pulse.'",
+                    "Writing '/me says: You are a trash roleplayer, get an admin.'",
+                    "Writing '/me hands over the car keys slowly.'"
+                ],
+                answer: 2,
+                feedback: "Correct! The /me command must only be used to describe physical animations or actions. Using /me to post OOC comments, cursing, or toxicity is a punishable offense."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-start').style.display = 'none';
+            document.getElementById('quiz-questions').style.display = 'flex';
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentQuestionIndex];
+            document.getElementById('question-number').innerText = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            document.getElementById('question-text').innerText = data.question;
+            
+            // Progress Bar
+            const progressPct = ((currentQuestionIndex) / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.style = `width: ${progressPct}%`;
+            document.getElementById('quiz-progress').style.width = progressPct + '%';
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            document.getElementById('quiz-feedback').style.display = 'none';
+            document.getElementById('quiz-next-btn').style.display = 'none';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option-btn';
+                btn.innerHTML = `<span>${opt}</span>`;
+                btn.addEventListener('click', () => selectOption(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIdx) {
+            const data = quizData[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.quiz-option-btn');
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            
+            if (selectedIdx === data.answer) {
+                buttons[selectedIdx].classList.add('correct');
+                score++;
+                feedbackBox.className = 'quiz-feedback-box correct';
+                feedbackBox.innerText = data.feedback;
+            } else {
+                buttons[selectedIdx].classList.add('incorrect');
+                buttons[data.answer].classList.add('correct');
+                feedbackBox.className = 'quiz-feedback-box incorrect';
+                feedbackBox.innerText = `Incorrect. The correct answer is: ${data.options[data.answer]}`;
+            }
+
+            feedbackBox.style.display = 'block';
+            document.getElementById('quiz-next-btn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-questions').style.display = 'none';
+            const resultsScreen = document.getElementById('quiz-results');
+            resultsScreen.style.display = 'flex';
+            
+            const scoreNum = document.getElementById('results-score');
+            scoreNum.innerText = `${score}/${quizData.length}`;
+
+            const resultsCircle = document.getElementById('results-circle');
+            const resultsTitle = document.getElementById('results-title');
+            const resultsDesc = document.getElementById('results-desc');
+
+            if (score === quizData.length) {
+                resultsCircle.className = 'score-circle success';
+                resultsTitle.innerText = "Compliance Certified!";
+                resultsTitle.style.color = 'var(--neon-green)';
+                resultsDesc.innerHTML = `Perfect score! You got <strong>${score} out of ${quizData.length}</strong> correct. You are fully compliant with the Veloria Roleplay rules and ready to join the city.`;
+            } else {
+                resultsCircle.className = 'score-circle fail';
+                resultsTitle.innerText = "Certification Failed";
+                resultsTitle.style.color = 'var(--neon-red)';
+                resultsDesc.innerHTML = `You scored <strong>${score} out of ${quizData.length}</strong>. You must get 100% correct to receive server certification. Please review the rules above and try again.`;
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-start').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
